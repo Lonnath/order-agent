@@ -1,0 +1,5 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+httpx>=0.27
+# Solo si PERSISTENCIA=postgres (se importa de forma perezosa)
+psycopg[binary,pool]>=3.2

@@ -1,0 +1,10 @@
+line-length = 130
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# `l` for order lines has been the project convention from the start.
+ignore = ["E741"]
+
+[lint.per-file-ignores]
+"app/agent/prompts.py" = ["E501"]  # the prompt is prose text

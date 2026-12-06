@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del equipo</title>
+  <link rel="icon" href="data:,"><!-- no tab icon (and no /favicon.ico request) -->
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <span class="logo" aria-hidden="true">$</span>
+      <div>
+        <h1>Panel del equipo</h1>
+        <p class="sub">Pedidos, entregas y conversaciones escaladas</p>
+      </div>
+    </div>
+
+    <nav class="pestanas" id="pestanas" role="tablist" aria-label="Secciones" hidden>
+      <button type="button" role="tab" id="tab-pedidos" aria-selected="true">Pedidos</button>
+      <button type="button" role="tab" id="tab-conversaciones" aria-selected="false">
+        Conversaciones <span class="contador" id="contador-escaladas" hidden></span>
+      </button>
+    </nav>
+
+    <div class="estado-sistema">
+      <span class="operador" id="quien" hidden></span>
+      <button type="button" class="btn-sec" id="salir" hidden>Salir</button>
+      <a class="btn-sec" href="/" target="_blank" rel="noopener">Simulador del chat ↗</a>
+    </div>
+  </header>
+
+  <main class="contenido acceso" id="acceso" hidden>
+    <form class="tarjeta-acceso" id="form-acceso">
+      <h2>Entrar al panel</h2>
+      <label class="campo"><span>Usuario</span>
+        <input id="usuario" type="text" maxlength="40" required autocomplete="username" autocapitalize="none" spellcheck="false">
+      </label>
+      <label class="campo"><span>Clave</span>
+        <input id="clave" type="password" maxlength="200" required autocomplete="current-password">
+      </label>
+      <p class="error-acceso" id="error-acceso" role="alert" hidden></p>
+      <button type="submit" class="btn-pri">Entrar</button>
+      <p class="suave nota-acceso">Las cuentas se crean desde la terminal:<br>
+        <code>python -m app.cli crear-operador &lt;usuario&gt; "&lt;Nombre&gt;"</code></p>
+    </form>
+  </main>
+
+  <main class="contenido panel-contenido" id="principal" hidden>
+    <section class="lista" aria-label="Listado">
+      <div class="filtros" id="filtros"></div>
+      <div id="listado" class="listado"></div>
+    </section>
+
+    <section class="detalle" id="detalle" aria-label="Detalle" aria-live="polite">
+      <p class="suave centro">Elige un pedido o una conversación de la lista para ver el detalle.</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <!-- Route sheet: only visible when printing ("Imprimir hoja de ruta" button in "En camino") -->
+  <section class="impresion" id="impresion" aria-hidden="true"></section>
+
+  <script src="/static/comun.js"></script>
+  <script src="/static/panel.js"></script>
+</body>
+</html>

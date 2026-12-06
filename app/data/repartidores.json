@@ -1,0 +1,8 @@
+{
+  "_nota": "Repartidores y transportadoras de EJEMPLO. Confirmar con el dueño cuáles se usan.",
+  "repartidores": [
+    {"id": "R01", "nombre": "Jhon Pérez", "telefono": "3001112233"},
+    {"id": "R02", "nombre": "Luisa Díaz", "telefono": "3004445566"}
+  ],
+  "transportadoras": ["Transportadora por definir"]
+}

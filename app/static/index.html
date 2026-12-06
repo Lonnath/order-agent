@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agente de pedidos</title>
+  <link rel="icon" href="data:,"><!-- no tab icon (and no /favicon.ico request) -->
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <span class="logo" aria-hidden="true">$</span>
+      <div>
+        <h1>Agente de pedidos</h1>
+        <p class="sub">Así ve el chat un cliente de la tienda</p>
+      </div>
+    </div>
+
+    <div class="asesor-zona">
+      <span class="etiqueta">Asesor conectado</span>
+      <div id="asesores" class="asesores" role="radiogroup" aria-label="Asesor conectado"></div>
+    </div>
+
+    <div class="estado-sistema">
+      <span class="badge" id="badge-llm">LLM: …</span>
+      <span class="badge" id="badge-busqueda">Búsqueda: …</span>
+      <span class="badge" id="badge-pasarela">Pagos: …</span>
+      <a class="btn-sec" href="/panel" target="_blank" rel="noopener">Panel del equipo ↗</a>
+      <button id="nueva" class="btn-sec" type="button">Nueva conversación</button>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <section class="chat" aria-label="Conversación">
+      <div class="chat-cabecera">
+        <div class="avatar grande" id="avatar-activo">?</div>
+        <div>
+          <strong id="nombre-activo">—</strong>
+          <span class="tono" id="tono-activo"></span>
+        </div>
+        <span class="en-linea" id="estado-conv">● en línea</span>
+      </div>
+
+      <div id="mensajes" class="mensajes" aria-live="polite"></div>
+
+      <div class="sugerencias" id="sugerencias">
+        <button type="button">¿Qué productos tienen?</button>
+        <button type="button">Quiero 2 camisetas y una gorra</button>
+        <button type="button">Me llamo Ana Gómez, mi teléfono es 3220000000</button>
+        <button type="button">Mi dirección es Calle 10 # 5-20, Cúcuta</button>
+        <button type="button">Busca en Google dónde queda el barrio La Riviera</button>
+        <button type="button">Confirmo el pedido</button>
+        <button type="button">Ya pagué, te envío el pantallazo</button>
+        <button type="button">¿Dónde está mi pedido?</button>
+        <button type="button">Quiero hacer un reclamo</button>
+      </div>
+
+      <form id="form" class="entrada" autocomplete="off">
+        <input id="texto" type="text" placeholder="Escribe como lo haría un cliente: «¿tienen gorras negras?»" maxlength="2000" required>
+        <button type="submit" class="btn-pri" id="enviar">Enviar</button>
+      </form>
+    </section>
+
+    <aside class="pedido" aria-label="Pedido en construcción">
+      <div class="pedido-cabecera">
+        <h2>Pedido <span id="pedido-id" class="mono"></span></h2>
+        <span id="pedido-estado" class="estado">borrador</span>
+      </div>
+
+      <div class="bloque">
+        <h3>Productos</h3>
+        <ul id="lineas" class="lineas"><li class="vacio">El carrito está vacío por ahora</li></ul>
+        <div class="total"><span>Total</span><strong id="total">$0</strong></div>
+      </div>
+
+      <div class="bloque">
+        <h3>Cliente</h3>
+        <dl class="datos">
+          <dt>Nombre</dt><dd id="cli-nombre">—</dd>
+          <dt>Teléfono</dt><dd id="cli-telefono">—</dd>
+        </dl>
+      </div>
+
+      <div class="bloque">
+        <h3>Entrega <span id="entrega-tipo" class="tipo"></span></h3>
+        <dl class="datos">
+          <dt>Dirección</dt><dd id="ent-direccion">—</dd>
+          <dt>Ciudad</dt><dd id="ent-ciudad">—</dd>
+          <dt>Programada</dt><dd id="ent-programada">—</dd>
+          <dt>Guía</dt><dd id="ent-guia">—</dd>
+        </dl>
+      </div>
+
+      <div class="bloque">
+        <h3>Pago</h3>
+        <div id="pago"></div>
+      </div>
+
+      <div class="bloque" id="bloque-checklist">
+        <h3>Para confirmar</h3>
+        <ul id="checklist" class="checklist"></ul>
+      </div>
+
+      <p class="nota">El pago nunca se confirma desde el chat: solo con el webhook verificado de la pasarela. Hoy la pasarela es simulada.</p>
+    </aside>
+  </main>
+
+  <script src="/static/comun.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

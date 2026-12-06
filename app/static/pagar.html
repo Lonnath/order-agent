@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout simulado</title>
+  <link rel="icon" href="data:,"><!-- no tab icon (and no /favicon.ico request) -->
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="pagina-pago">
+  <main class="checkout">
+    <p class="cinta">Pasarela SIMULADA · no se cobra nada</p>
+    <h1>Pagar pedido <span id="pedido" class="mono"></span></h1>
+    <p class="suave" id="cliente"></p>
+
+    <ul id="lineas" class="lineas"></ul>
+    <div class="total"><span>Total</span><strong id="monto">—</strong></div>
+
+    <div class="acciones" id="acciones">
+      <button class="btn-pri" type="button" id="aprobar">Simular pago aprobado</button>
+      <button class="btn-sec" type="button" id="rechazar">Simular pago rechazado</button>
+    </div>
+    <p id="resultado" class="resultado" role="status"></p>
+
+    <p class="nota">Al elegir una opción, la pasarela simulada envía un webhook FIRMADO al servidor. El servidor valida la
+      firma, vuelve a consultar la transacción y solo entonces cambia el estado del pedido. Es el mismo flujo que tendrá Wompi.</p>
+  </main>
+
+  <script src="/static/comun.js"></script>
+  <script src="/static/pagar.js"></script>
+</body>
+</html>

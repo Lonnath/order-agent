@@ -1,0 +1,10 @@
+{
+  "_nota": "Catálogo de EJEMPLO para desarrollo. Reemplazar por el real (luego vendrá del ERP).",
+  "productos": [
+    {"id": "P001", "nombre": "Camiseta básica", "precio": 35000, "stock": 40, "descripcion": "Algodón, tallas S a XL"},
+    {"id": "P002", "nombre": "Gorra bordada", "precio": 28000, "stock": 25, "descripcion": "Ajustable"},
+    {"id": "P003", "nombre": "Termo 750 ml", "precio": 42000, "stock": 15, "descripcion": "Acero inoxidable"},
+    {"id": "P004", "nombre": "Bolso tote", "precio": 30000, "stock": 20, "descripcion": "Lona estampada"},
+    {"id": "P005", "nombre": "Sudadera con capota", "precio": 89000, "stock": 10, "descripcion": "Perchada, tallas S a XL"}
+  ]
+}
